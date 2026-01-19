@@ -60,6 +60,11 @@ body {
 .calculator {
   padding: 2.8rem;
 }
+#clearBtn{
+  color: rgb(22, 72, 87);
+  border: none;
+  text-decoration: underline;
+}
 
 .calc-header {
   display: flex;
