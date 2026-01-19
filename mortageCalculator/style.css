@@ -1,0 +1,373 @@
+/* =========================
+   ROOT VARIABLES
+   ========================= */
+:root {
+  --lime: hsl(61, 70%, 52%);
+  --lime-light: hsl(61, 70%, 95%);
+  --red: hsl(4, 69%, 50%);
+  --white: hsl(0, 0%, 100%);
+  --slate-100: hsl(202, 86%, 94%);
+  --slate-300: hsl(203, 41%, 72%);
+  --slate-500: hsl(200, 26%, 54%);
+  --slate-900: hsl(202, 55%, 16%);
+  
+  /* Font weights */
+  --font-normal: 500;
+  --font-bold: 700;
+  
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --radius-pill: 30px;
+}
+
+/* =========================
+   BASE RESET
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--slate-100);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   LEFT: CALCULATOR
+   ========================= */
+.calculator {
+  padding: 2.8rem;
+}
+
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.calc-header h1 {
+  font-size: 1.4rem;
+  font-weight: var(--font-bold);
+  color: var(--slate-900);
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: var(--slate-500);
+  cursor: pointer;
+  font-weight: var(--font-normal);
+  text-decoration: underline;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.reset-btn:hover {
+  color: var(--slate-900);
+}
+
+/* =========================
+   FORM FIELDS
+   ========================= */
+.field {
+  margin-bottom: 1.6rem;
+}
+
+.field label {
+  display: block;
+  font-weight: var(--font-bold);
+  color: var(--slate-900);
+  margin-bottom: 0.5rem;
+}
+
+.input-box {
+  display: flex;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--white);
+  transition: border-color 0.2s ease;
+}
+
+.input-box:focus-within {
+  border-color: var(--slate-500);
+  outline: 2px solid rgba(203, 213, 225, 0.2);
+}
+
+.input-box span {
+  padding: 0.75rem 0.9rem;
+  background: var(--slate-100);
+  color: var(--slate-900);
+  font-weight: var(--font-bold);
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  padding: 0.75rem;
+  font-size: 1rem;
+  outline: none;
+  font-weight: var(--font-bold);
+  color: var(--slate-900);
+}
+
+.input-box input::placeholder {
+  color: var(--slate-300);
+  font-weight: var(--font-normal);
+}
+
+/* =========================
+   ROW FIELDS
+   ========================= */
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* =========================
+   RADIO BUTTONS
+   ========================= */
+.radio-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-bottom: 0.6rem;
+  font-weight: var(--font-bold);
+  color: var(--slate-900);
+  transition: all 0.2s ease;
+}
+
+.radio-box input {
+  accent-color: var(--lime);
+  transform: scale(1.1);
+}
+
+.radio-box:hover {
+  border-color: var(--slate-500);
+}
+
+.radio-box:has(input:checked) {
+  border-color: var(--lime);
+  background-color: var(--lime-light);
+}
+
+/* =========================
+   ERROR STATES
+   ========================= */
+.error {
+  color: var(--red);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  display: none;
+}
+
+.field.error .error {
+  display: block;
+}
+
+.field.error .input-box {
+  border-color: var(--red);
+}
+
+/* =========================
+   BUTTON
+   ========================= */
+.calculate-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--lime);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: var(--font-bold);
+  cursor: pointer;
+  margin-top: 1.5rem;
+  color: var(--slate-900);
+  transition: all 0.2s ease;
+}
+
+.calculate-btn:hover {
+  background-color: hsl(61, 70%, 45%);
+  transform: translateY(-1px);
+}
+
+.calculate-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   RIGHT: RESULTS PANEL
+   ========================= */
+.results {
+  background-color: var(--slate-900);
+  padding: 3rem 2.5rem;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top-right-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.results-inner {
+  width: 100%;
+}
+
+/* Title */
+.results h2 {
+  font-size: 1.35rem;
+  font-weight: var(--font-bold);
+  margin-bottom: 1rem;
+}
+
+/* Intro text */
+.results .intro-text {
+  color: var(--slate-300);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* Monthly repayment */
+.results h1 {
+  font-size: 3.2rem;
+  color: var(--lime);
+  margin: 0.8rem 0 1.8rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--slate-500);
+}
+
+.results h1 span {
+  font-size: 1.5rem;
+  vertical-align: super;
+  margin-right: 0.2rem;
+}
+
+/* Labels */
+.results .label {
+  color: var(--slate-300);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Total repayment */
+.results strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: var(--font-bold);
+  margin-top: 0.4rem;
+  color: var(--white);
+}
+
+/* =========================
+   PLACEHOLDER STATE
+   ========================= */
+.placeholder {
+  text-align: left;
+  max-width: 340px;
+}
+
+.placeholder h2 {
+  margin-bottom: 1rem;
+}
+
+.placeholder p {
+  color: var(--slate-300);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  body {
+    padding: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .container {
+    grid-template-columns: 1fr;
+    margin: 0.5rem;
+    max-width: 500px;
+  }
+  
+  .calculator {
+    padding: 1.5rem;
+  }
+  
+  .results {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 2rem 1.5rem;
+  }
+  
+  .results h1 {
+    font-size: 2.5rem;
+  }
+  
+  .row {
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  
+  .row .field {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    padding: 1.25rem;
+  }
+  
+  .calc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .calc-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .results h1 {
+    font-size: 2rem;
+  }
+  
+  .results strong {
+    font-size: 1.25rem;
+  }
+}
